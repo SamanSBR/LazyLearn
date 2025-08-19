@@ -1,0 +1,47 @@
+﻿@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+
+<div class="captcha-section" style="margin: 20px 0;">
+    <div class="input-group">
+        <span class="input-group-addon" id="captcha-addon">
+            <i  class="zmdi zmdi-refresh"></i>
+        </span>
+        <div class="captcha-container" style="display: flex; align-items: center; width: 100%;">
+            <img src="@Url.Action("GetCaptchaImage", "Account")"
+                 id="captchaImage"
+                 style="height: 38px; border: 1px solid #ddd; cursor: pointer;"
+                 alt="کد امنیتی"
+                 title="کلیک برای تغییر تصویر" />
+            <input type="text"
+                   name="CaptchaInput"
+                   class="form-control"
+                   style="border-right: none;"
+                   placeholder="کد امنیتی را وارد کنید"
+                   aria-describedby="captcha-addon"
+                   required />
+        </div>
+    </div>
+
+    @if (ViewData.ModelState["CaptchaInput"]?.Errors?.Count > 0)
+    {
+        <span class="text-danger" style="font-size: 12px; display: block; text-align: right;">
+            @ViewData.ModelState["CaptchaInput"].Errors.First().ErrorMessage
+        </span>
+    }
+
+    <small class="form-text text-muted" style="text-align: right; margin-top: 5px; display: block;">
+        برای تغییر کد امنیتی، روی تصویر کلیک کنید
+    </small>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const captchaImage = document.getElementById('captchaImage');
+        if (captchaImage) {
+            captchaImage.addEventListener('click', function() {
+                this.src = '@Url.Action("GetCaptchaImage", "Account")?' + Date.now();
+            });
+        }
+    });
+-
+</script>

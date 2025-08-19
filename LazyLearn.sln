@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.30804.86
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LazyLearn.Web", "LazyLearn.Web\LazyLearn.Web.csproj", "{38963152-2B77-486E-A759-981E5726EDCD}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LazyLearn.DataLayer", "LazyLearn.DataLayer\LazyLearn.DataLayer.csproj", "{30490A88-BC3C-405D-9E81-A5354E848473}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{38963152-2B77-486E-A759-981E5726EDCD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{38963152-2B77-486E-A759-981E5726EDCD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{38963152-2B77-486E-A759-981E5726EDCD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{38963152-2B77-486E-A759-981E5726EDCD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{30490A88-BC3C-405D-9E81-A5354E848473}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{30490A88-BC3C-405D-9E81-A5354E848473}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{30490A88-BC3C-405D-9E81-A5354E848473}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{30490A88-BC3C-405D-9E81-A5354E848473}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {987DAC14-0636-4FCE-B8C1-9B0FB3FDCCB9}
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,54 @@
+﻿@model LazyLearn.DataLayer.DataTransferObjects.RegisterViewModel
+@{
+    ViewData["Title"] = "ثبت نام";
+}
+
+<nav aria-label="breadcrumb">
+    <ul class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">FunkLington</a></li>
+        <li class="breadcrumb-item active" aria-current="page">عضویت در سایت</li>
+    </ul>
+</nav>
+
+<main class="client-page">
+    <div class="container-content">
+        <header><h2> عضویت در سایت </h2></header>
+
+        <div class="form-layer">
+            <form asp-action="Register" method="post">
+                <!-- Existing form fields -->
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
+                    <input asp-for="UserName" type="text" class="form-control" placeholder="نام و نام خانوادگی">
+                </div>
+
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
+                    <input asp-for="UserEmail" type="text" class="form-control" placeholder="ایمیل">
+                </div>
+
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="zmdi zmdi-lock"></i></span>
+                    <input asp-for="UserPassword" type="password" class="form-control" placeholder="رمز عبور">
+                </div>
+
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="zmdi zmdi-lock"></i></span>
+                    <input asp-for="UserConfrimPassword" type="password" class="form-control" placeholder="تکرار رمز عبور">
+                </div>
+
+                <!-- CAPTCHA Partial -->
+                <partial name="_CaptchaPartial" />
+
+                <div class="link">
+                    <a href="LogIn"><i class="zmdi zmdi-account"></i> ورود به سایت</a>
+                </div>
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                <button type="submit" class="btn btn-success">عضویت در سایت</button>
+
+            </form>
+        </div>
+    </div>
+</main>

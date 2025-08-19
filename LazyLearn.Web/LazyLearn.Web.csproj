@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<StartupObject>LazyLearn.Web.Program</StartupObject>
+		<UserSecretsId>a219c87b-051e-4e5c-936f-57645a93a27a</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="wwwroot\js\site.js" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.8" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.8" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.8">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+		<PackageReference Include="RestSharp" Version="112.1.0" />
+		<PackageReference Include="System.Drawing.Common" Version="9.0.6" />
+		<PackageReference Include="ZarinPal" Version="2.0.5" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\LazyLearn.DataLayer\LazyLearn.DataLayer.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="wwwroot\course\demoes\" />
+		<Folder Include="wwwroot\MyImages\" />
+		<Folder Include="wwwroot\courseFiles\" />
+	</ItemGroup>
+
+</Project>

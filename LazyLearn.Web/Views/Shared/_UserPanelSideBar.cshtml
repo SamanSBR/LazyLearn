@@ -1,0 +1,61 @@
+﻿@using LazyLearn.Web.Utilities.Convertors
+@using LazyLearn.DataLayer.DataTransferObjects
+@using LazyLearn.DataLayer.Services.InterFaces
+@inject IUserService _UserService
+
+@{
+    var id =Convert.ToInt32( User.Identity.Name);
+    SideBarUserPanelViewModel user = _UserService.GetSideBarInformationById(id);
+}
+
+<div class="col-md-3 col-sm-4 col-xs-12">
+    <aside>
+        
+        <div class="avatar-layer">
+            <div class="img-layer">
+                <a href="" class="change-image"><i class="zmdi zmdi-edit"></i></a>
+                <img id="imgAvatar" src="~/images/Avatars/@user.UserAvatar" width="200" height="200">
+            </div>
+            <div class="detail">
+                <span> @user.UserName </span>
+                <span> عضویت : @user.UserRegisterDate.ToShamsi() </span>
+            </div>
+            <form action="/UserPanel/ChangeAvatar" method="post" enctype="multipart/form-data">
+                <input type="file" name="picUp" id="picUp" />
+                <button class="danger" type="submit">تغییر آواتار</button>
+            </form>
+        </div>
+
+        <section>
+            <header><h3> میز کار </h3></header>
+            <div class="inner">
+                <ul>
+                    <li><a href="/UserPanel"> مشاهده حساب کابری </a></li>
+                    @*<li><a href="/UserPanel/EditProfile"> ویرایش حساب کابری </a></li>*@
+                    <li><a href="/Account/ChangedPassword/@user.UserActiveCode"> تغییر رمز عبور </a></li>
+                    <li><a href="/Wallet"> کیف پول شما </a></li>
+                    @*<li><a href=""> تنظیمات حساب کاربری </a></li>*@
+                    <li><a href="/Logout"> خروج از حساب کاربری </a></li>
+                </ul>
+            </div>
+        </section>
+    </aside>
+</div>
+<script>
+    function readURL(input) {
+
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('#imgAvatar').attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    $("#picUp").change(function () {
+        readURL(this);
+    });
+</script>

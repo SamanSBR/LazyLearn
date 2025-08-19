@@ -1,0 +1,17 @@
+﻿@model LazyLearn.DataLayer.DataTransferObjects.ForgetPassWordViewModel
+@{
+    ViewData["Title"] = "ارسال ایمیل بازیابی کلمه عبور";
+}
+
+<nav aria-label="breadcrumb">
+    <ul class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">FunkLington</a></li>
+        <li class="breadcrumb-item active" aria-current="page">عضویت در سایت</li>
+    </ul>
+</nav>
+<div class="alert alert-success">
+    
+    <p> ایمیلی حاوی لینک بازیابی کلمه عبور به ایمیمل "@Model.UserEmail" ارسال شد .</p>
+    <p>جهت ادامه وارد ایمیل خود شوید و روی لینک کلیک کنید .</p>
+    <p class="text text-danger">در صورت عدم دریافت ایمیل قسمت اسپم خود را نیز چک کنید!</p>
+</div>
